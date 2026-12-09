@@ -62,9 +62,21 @@ fallback if discovery fails.
 - The google plugin's modules are resolved through the loaded `gemini` profile, because user plugins
   get hashed module names and cannot be imported by a fixed path.
 
+## Disclosure
+
+- **Network:** sends model-list (`GET {base}/v1beta/models`) and inference
+  (`POST {base}/v1beta/models/{model}:generateContent` / `:streamGenerateContent`) requests, with the
+  prompt, tool schemas and conversation, to the proxy URL you configure in `GEMINI_PROXY_BASE_URL`.
+  Nothing goes anywhere else, and there is no telemetry.
+- **Credentials:** the key in `GEMINI_PROXY_API_KEY` is sent to that proxy as `x-goog-api-key`. The
+  plugin never reads `.env`, `auth.json` or any other credential store itself; Hermes hands it the key.
+- **Local effects:** reads no files, runs no shell commands or background processes, stores nothing.
+- **Dependencies:** none beyond Hermes and its bundled `google` plugin (and `httpx`, which Hermes ships).
+- **Default URL:** `http://localhost:4000/gemini` is only a placeholder default. Set your own.
+
 ## Compatibility
 
-Built against Hermes with the `google` plugin's `GeminiClient` / `GeminiNativeClient`. If a Hermes
+Requires Hermes `>=0.23.6` (the first release with the `google` plugin's native clients). Built against Hermes with the `google` plugin's `GeminiClient` / `GeminiNativeClient`. If a Hermes
 update renames modules in that plugin, `_google_module()` is the one place to adjust.
 
 ## License

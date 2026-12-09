@@ -3,3 +3,4 @@ kind: model-provider
 version: 1.0.0
 description: Native Gemini generateContent through any proxy or gateway that mirrors the Gemini REST API
 author: thewulf7
+requires_hermes: ">=0.23.6"
